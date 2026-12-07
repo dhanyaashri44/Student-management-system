@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1 class="brand">Class<span>Register</span></h1>
+      <nav>
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="students">Students</button>
+      </nav>
+      <p class="side-note">Data is saved in your browser (localStorage).</p>
+    </aside>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view">
+        <header class="page-head">
+          <h2>Dashboard</h2>
+          <button class="btn primary" id="dashAddBtn">Add student</button>
+        </header>
+
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Total students</span><strong id="statTotal">0</strong></div>
+          <div class="stat"><span class="stat-label">Average marks</span><strong id="statAvg">0</strong></div>
+          <div class="stat"><span class="stat-label">Highest marks</span><strong id="statMax">0</strong></div>
+          <div class="stat"><span class="stat-label">Pass rate</span><strong id="statPass">0%</strong></div>
+        </div>
+
+        <div class="panels">
+          <div class="panel">
+            <h3>Grade distribution</h3>
+            <div id="gradeChart" class="bars"></div>
+          </div>
+          <div class="panel">
+            <h3>Top performers</h3>
+            <ol id="topList" class="top-list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="view-students" class="view hidden">
+        <header class="page-head">
+          <h2>Students</h2>
+          <div class="head-actions">
+            <button class="btn" id="exportBtn">Export CSV</button>
+            <button class="btn primary" id="addBtn">Add student</button>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <input type="search" id="searchInput" placeholder="Search by name, roll no or course" aria-label="Search students">
+          <select id="courseFilter" aria-label="Filter by course"><option value="">All courses</option></select>
+          <select id="sortSelect" aria-label="Sort students">
+            <option value="roll">Sort: Roll no</option>
+            <option value="name">Sort: Name</option>
+            <option value="marks">Sort: Marks (high to low)</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Roll no</th><th>Name</th><th>Age</th><th>Course</th><th>Email</th><th>Marks</th><th>Grade</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+          <p id="emptyMsg" class="empty hidden">No students match. Add a student to get started.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT DIALOG -->
+  <dialog id="studentDialog">
+    <form id="studentForm" novalidate>
+      <h3 id="dialogTitle">Add student</h3>
+      <div class="grid">
+        <label>Roll no<input id="fRoll" required maxlength="15"></label>
+        <label>Full name<input id="fName" required maxlength="60"></label>
+        <label>Age<input id="fAge" type="number" min="5" max="100" required></label>
+        <label>Course<input id="fCourse" required maxlength="40"></label>
+        <label>Email<input id="fEmail" type="email" placeholder="optional"></label>
+        <label>Marks (0-100)<input id="fMarks" type="number" min="0" max="100" step="0.1" required></label>
+      </div>
+      <p id="formError" class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn primary">Save student</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
